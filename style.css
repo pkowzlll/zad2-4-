@@ -1,0 +1,267 @@
+:root {
+  --color-orange: hsl(5, 85%, 63%);
+  --color-dark-orange: hsl(5, 85%, 43%);
+  --color-yellow: hsl(35, 77%, 62%);
+  --color-off-white: hsl(36, 100%, 99%);
+  --color-gray-blue: hsl(233, 8%, 79%);
+  --color-dark-gray-blue: hsl(236, 13%, 42%);
+  --color-very-dark-blue: hsl(240, 100%, 5%);
+  
+  --font-main: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-off-white);
+  color: var(--color-very-dark-blue);
+  min-height: 100vh;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.site-header {
+  width: 100%;
+  max-width: 1110px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--color-dark-gray-blue);
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+  color: var(--color-orange);
+}
+
+.main-nav a:focus-visible,
+.sidebar-item h3 a:focus-visible,
+.trending-card h3 a:focus-visible {
+  outline: 2px dashed var(--color-orange);
+  outline-offset: 4px;
+}
+
+.grid-container {
+  width: 100%;
+  max-width: 1110px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 60px 30px;
+}
+
+.hero-section {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-very-dark-blue);
+}
+
+.hero-action {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.hero-action p {
+  color: var(--color-dark-gray-blue);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.read-more-btn {
+  display: inline-block;
+  background-color: var(--color-orange);
+  color: var(--color-off-white);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 16px 32px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.read-more-btn:hover {
+  background-color: var(--color-very-dark-blue);
+}
+
+.read-more-btn:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+
+.sidebar-section {
+  grid-column: span 1;
+  background-color: var(--color-very-dark-blue);
+  color: var(--color-off-white);
+  padding: 32px 24px;
+}
+
+.sidebar-section h2 {
+  color: var(--color-yellow);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.sidebar-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-item {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--color-dark-gray-blue);
+}
+
+.sidebar-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.sidebar-item h3 a {
+  color: var(--color-off-white);
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 800;
+  transition: color 0.2s ease;
+}
+
+.sidebar-item h3 a:hover {
+  color: var(--color-yellow);
+}
+
+.sidebar-item p {
+  color: var(--color-gray-blue);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+.trending-section {
+  grid-column: span 3;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.trending-card {
+  display: flex;
+  gap: 24px;
+}
+
+.trending-card img {
+  width: 100px;
+  height: 130px;
+  object-fit: cover;
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-number {
+  color: var(--color-gray-blue);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.trending-card h3 a {
+  color: var(--color-very-dark-blue);
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 800;
+  transition: color 0.2s ease;
+}
+
+.trending-card h3 a:hover {
+  color: var(--color-orange);
+}
+
+.trending-card p {
+  color: var(--color-dark-gray-blue);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 950px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+    gap: 60px 0;
+  }
+  
+  .hero-section, .sidebar-section, .trending-section {
+    grid-column: span 1;
+  }
+
+  .trending-section {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 650px) {
+  body {
+    padding: 24px 16px;
+  }
+
+  .site-header {
+    margin-bottom: 32px;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+}
